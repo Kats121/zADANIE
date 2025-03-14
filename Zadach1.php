@@ -1,5 +1,5 @@
 <?php
-fuction alphabeticalOrder(str) {
+function alphabeticalOrder(str) {
     $Characters = str_split($str);
     sort($characters);
     return implode('', $Characters);
