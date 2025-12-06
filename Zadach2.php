@@ -1,5 +1,5 @@
 <?php
-function isPerfect($number) {
+function isPerfect(int $number): bool {
     if ($number <= 1) {
         return false; 
     }
@@ -11,7 +11,8 @@ function isPerfect($number) {
     }
     return $sum == $number;
 }
-function findPerfectNumbers($array) {
+
+function findPerfectNumbers(array $array): array {
     $perfectNumbers = [];
     foreach ($array as $num) {
         if (isPerfect($num)) {
@@ -20,6 +21,7 @@ function findPerfectNumbers($array) {
     }
     return $perfectNumbers;
 }
+
 $numbers = [52, 3, 28, 89, 6, 56, 322];
 $perfectNumbers = findPerfectNumbers($numbers);
-echo "Совершенные числа: " . implode($perfectNumbers); 
+echo "Совершенные числа: " . implode(', ', $perfectNumbers);

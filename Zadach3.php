@@ -1,6 +1,5 @@
 <?php
-function mostRecent($text) {
-
+function mostRecent(string $text): string {
     if (strlen($text) > 1000) {
         return "Ошибка: текст не должен превышать 1000 символов.";
     }
@@ -10,15 +9,13 @@ function mostRecent($text) {
     $maxCount = 0;
 
     foreach ($wordCount as $word => $count) {
-     
         if ($count > $maxCount || ($count == $maxCount && $mostFrequentWord !== null)) {
             $mostFrequentWord = $word;
             $maxCount = $count;
         }
     }
-    
     return $mostFrequentWord;
 }
-$text = "Привет, это тест. Это текст для тестирования функции. Привет.";
+$text = "Привет, это тест. Это текст для тестирования функции";
 $result = mostRecent($text);
-echo "Самое часто встречающееся слово: " . $result; 
+echo "Самое часто встречающееся слово: " . $result;
